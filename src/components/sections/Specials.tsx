@@ -1,48 +1,11 @@
 import Image from "next/image";
-
-const SPECIALS = [
-  {
-    featured: true,
-    badge: "Chef's Pick",
-    category: "Signature",
-    title: "Flame-Grilled Wagyu Steak",
-    desc: "Premium A5 wagyu seared to perfection, served with truffle mash, seasonal vegetables, and our house red wine reduction.",
-    price: "$68",
-    img: "/images/special-1.jpg",
-    alt: "Flame grilled wagyu steak with truffle mash",
-  },
-  {
-    category: "Seafood",
-    title: "Pan-Seared Salmon",
-    desc: "Atlantic salmon with lemon butter, capers, and roasted asparagus.",
-    price: "$42",
-    img: "/images/special-2.jpg",
-    alt: "Pan seared salmon with lemon butter",
-  },
-  {
-    badge: "New",
-    category: "Pasta",
-    title: "Lobster Linguine",
-    desc: "Fresh lobster tossed in saffron cream sauce with handmade pasta.",
-    price: "$52",
-    img: "/images/special-3.jpg",
-    alt: "Lobster linguine in saffron cream",
-  },
-  {
-    category: "Appetizer",
-    title: "Burrata & Heirloom Tomato",
-    desc: "Creamy burrata with vine-ripened tomatoes, basil oil, and aged balsamic.",
-    price: "$24",
-    img: "/images/special-4.jpg",
-    alt: "Burrata and heirloom tomato salad",
-  },
-];
+import { SPECIALS } from "@/data/specials";
 
 export default function Specials() {
   return (
     <section className="specials section section--lazy" id="specials">
       <div className="section__inner">
-        <header className="section-header">
+        <header className="section-header" data-reveal>
           <span className="section-header__tagline">Today&apos;s Specials</span>
           <h2 className="section-header__title">Crafted with Passion</h2>
           <p className="section-header__desc">
@@ -77,7 +40,7 @@ export default function Specials() {
                 <div className="specials__card-footer">
                   <span className="specials__card-price">{item.price}</span>
                   <a href="#reservation" className="specials__card-btn">
-                    Order Now
+                    Reserve
                   </a>
                 </div>
               </div>

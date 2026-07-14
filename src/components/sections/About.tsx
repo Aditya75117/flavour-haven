@@ -49,7 +49,7 @@ export default function About() {
           </div>
         </div>
 
-        <div className="about__content">
+        <div className="about__content" data-reveal>
           <span className="content-tagline">Our Story</span>
           <h2 className="content-title">
             A Legacy of Taste &amp; Tradition

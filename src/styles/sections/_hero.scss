@@ -43,6 +43,15 @@
       margin: 0;
       max-width: none;
     }
+
+    &--enter {
+      animation: hero-fade-up 0.9s ease both;
+
+      .hero__tagline { animation: hero-fade-up 0.9s ease 0.1s both; }
+      .hero__title { animation: hero-fade-up 0.9s ease 0.2s both; }
+      .hero__desc { animation: hero-fade-up 0.9s ease 0.35s both; }
+      .hero__actions { animation: hero-fade-up 0.9s ease 0.5s both; }
+    }
   }
 
   // Uses .content-tagline from globals, only overrides color for dark bg
@@ -129,4 +138,15 @@
 @keyframes scrollPulse {
   0%, 100% { opacity: .4; transform: scaleY(1); }
   50%      { opacity: 1;  transform: scaleY(1.2); }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

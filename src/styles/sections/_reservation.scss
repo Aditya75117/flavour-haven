@@ -121,10 +121,15 @@
       margin-bottom: 2px;
     }
 
-    span {
+    span,
+    a {
       font-size: $fs-base;
       color: $clr-white;
       line-height: $lh-normal;
+    }
+
+    a:hover {
+      color: $clr-amber;
     }
   }
 
@@ -252,18 +257,21 @@
       border-radius: $radius-md;
       font-size: $fs-base;
       color: $clr-white;
-      background: rgba($clr-white, .06);
-      transition: all $transition-fast;
+      background-color: rgba($clr-white, .06);
+      transition:
+        border-color $transition-fast,
+        background-color $transition-fast,
+        box-shadow $transition-fast;
 
       &:hover {
         border-color: rgba($clr-white, .22);
-        background: rgba($clr-white, .08);
+        background-color: rgba($clr-white, .08);
       }
 
       &:focus {
         border-color: $clr-amber;
         box-shadow: 0 0 0 3px rgba($clr-amber, .15);
-        background: rgba($clr-white, .1);
+        background-color: rgba($clr-white, .1);
         outline: none;
       }
 
@@ -273,9 +281,6 @@
     select {
       cursor: pointer;
       appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff80' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right $sp-md center;
       padding-right: $sp-2xl;
 
       option {
@@ -304,6 +309,21 @@
       transition: color $transition-fast;
     }
 
+    .reservation__select-arrow {
+      position: absolute;
+      right: $sp-md;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      color: rgba($clr-white, .5);
+      pointer-events: none;
+      transform: translateY(-50%) rotate(0deg);
+      transform-origin: center;
+      transition:
+        transform $transition-fast,
+        color $transition-fast;
+    }
+
     input,
     select {
       width: 100%;
@@ -313,6 +333,15 @@
 
     &:focus-within .reservation__input-icon {
       color: $clr-amber;
+    }
+
+    &:has(select:open) .reservation__select-arrow,
+    &:has(select:focus) .reservation__select-arrow {
+      color: $clr-amber;
+    }
+
+    &:has(select:open) .reservation__select-arrow {
+      transform: translateY(-50%) rotate(180deg);
     }
   }
 
@@ -375,5 +404,142 @@
     color: rgba($clr-white, .35);
     margin-top: $sp-lg;
     letter-spacing: 0.3px;
+  }
+
+  &__form-alert {
+    margin-bottom: $sp-lg;
+    padding: $sp-md;
+    border-radius: $radius-md;
+    background: rgba($clr-crimson, .2);
+    border: 1px solid rgba($clr-crimson, .45);
+    color: $clr-cream;
+    font-size: $fs-sm;
+  }
+
+  &__field-error {
+    font-size: $fs-xs;
+    color: #ff8a80;
+  }
+
+  &__form-submit:disabled {
+    opacity: .7;
+    cursor: wait;
+    transform: none;
+  }
+}
+
+// Thank-you popup after successful reservation
+.reservation-thanks {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba($clr-charcoal, .88);
+  @include flex-center;
+  padding: $sp-lg;
+  animation: reservation-thanks-fade 0.25s ease;
+
+  &__panel {
+    position: relative;
+    width: min(420px, 100%);
+    text-align: center;
+    padding: clamp(2rem, 1.5rem + 2vw, 2.75rem) clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+    background: linear-gradient(
+      165deg,
+      rgba(40, 36, 32, .98) 0%,
+      rgba(26, 26, 26, .98) 100%
+    );
+    border: 1px solid rgba($clr-white, .1);
+    border-radius: $radius-lg;
+    box-shadow:
+      0 25px 60px rgba(0, 0, 0, .45),
+      inset 0 1px 0 rgba($clr-white, .06);
+    animation: reservation-thanks-rise 0.35s ease;
+  }
+
+  &__close {
+    position: absolute;
+    top: $sp-md;
+    right: $sp-md;
+    width: 40px;
+    height: 40px;
+    border-radius: $radius-full;
+    background: rgba($clr-white, .08);
+    color: $clr-white;
+    font-size: $fs-md;
+    @include flex-center;
+    transition: background $transition-fast;
+
+    &:hover { background: rgba($clr-white, .16); }
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    margin-bottom: $sp-lg;
+    border-radius: $radius-full;
+    background: rgba($clr-amber, .12);
+    color: $clr-amber;
+  }
+
+  &__title {
+    font-family: $ff-serif;
+    font-size: $fs-2xl;
+    font-weight: $fw-bold;
+    color: $clr-white;
+    margin-bottom: $sp-sm;
+  }
+
+  &__message {
+    font-size: $fs-base;
+    color: rgba($clr-white, .7);
+    line-height: $lh-normal;
+    max-width: 320px;
+    margin-inline: auto;
+    margin-bottom: $sp-xl;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 140px;
+    padding: 0.85rem 1.5rem;
+    font-family: $ff-serif;
+    font-size: $fs-md;
+    font-weight: $fw-semibold;
+    color: $clr-charcoal;
+    background: linear-gradient(135deg, $clr-amber, $clr-gold);
+    border: none;
+    border-radius: $radius-md;
+    cursor: pointer;
+    transition: transform $transition-normal, box-shadow $transition-normal;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba($clr-amber, .35);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+@keyframes reservation-thanks-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes reservation-thanks-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
