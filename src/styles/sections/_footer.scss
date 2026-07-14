@@ -127,12 +127,14 @@
 
   &__newsletter-form {
     display: flex;
+    flex-wrap: wrap;
     border-radius: $radius-md;
     overflow: hidden;
     border: 1px solid rgba($clr-white, .15);
 
     input {
       flex: 1;
+      min-width: 0;
       padding: $sp-md;
       background: rgba($clr-white, .05);
       color: $clr-white;
@@ -151,7 +153,26 @@
       transition: opacity $transition-fast;
 
       &:hover { opacity: .9; }
+      &:disabled { opacity: .7; cursor: wait; }
     }
+  }
+
+  &__newsletter-error {
+    flex-basis: 100%;
+    padding: $sp-sm $sp-md;
+    font-size: $fs-xs;
+    color: #ff8a80;
+    background: rgba($clr-crimson, .15);
+  }
+
+  &__newsletter-success {
+    font-size: $fs-sm;
+    color: $clr-amber;
+    line-height: $lh-normal;
+    padding: $sp-md;
+    border: 1px solid rgba($clr-amber, .35);
+    border-radius: $radius-md;
+    background: rgba($clr-amber, .08);
   }
 
   &__bottom {

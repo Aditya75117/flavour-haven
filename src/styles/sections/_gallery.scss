@@ -24,6 +24,13 @@
     aspect-ratio: 1;
     border-radius: $radius-md;
     cursor: pointer;
+    border: none;
+    padding: 0;
+    background: none;
+    display: block;
+    width: 100%;
+    color: inherit;
+    text-align: left;
 
     &:nth-child(1) {
       @include respond(md) {
@@ -34,6 +41,10 @@
 
     &:hover img { transform: scale(1.1); }
     &:hover .gallery__item-overlay { opacity: 1; }
+    &:focus-visible {
+      outline: 2px solid $clr-amber;
+      outline-offset: 3px;
+    }
   }
 
   &__item-overlay {

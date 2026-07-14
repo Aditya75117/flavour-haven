@@ -1,31 +1,11 @@
 import Image from "next/image";
-
-const CHEFS = [
-  {
-    name: "Marco Bellini",
-    role: "Head Chef",
-    desc: "With 20 years of Michelin-star experience, Marco brings Italian soul to every plate.",
-    img: "/images/chef-1.jpg",
-  },
-  {
-    name: "Aiko Tanaka",
-    role: "Pastry Chef",
-    desc: "Aiko's desserts are edible art — blending French technique with Japanese precision.",
-    img: "/images/chef-2.jpg",
-  },
-  {
-    name: "Carlos Rivera",
-    role: "Sous Chef",
-    desc: "Carlos infuses bold Latin flavors into modern dishes with flair and creativity.",
-    img: "/images/chef-3.jpg",
-  },
-];
+import { CHEFS } from "@/data/chefs";
 
 export default function Chefs() {
   return (
     <section className="chefs section section--lazy" id="chefs">
       <div className="section__inner">
-        <header className="section-header">
+        <header className="section-header" data-reveal>
           <span className="section-header__tagline">Meet the Team</span>
           <h2 className="section-header__title">Masters of the Kitchen</h2>
           <p className="section-header__desc">
@@ -47,8 +27,22 @@ export default function Chefs() {
                   quality={85}
                 />
                 <div className="chefs__card-socials">
-                  <a href="#" aria-label={`${chef.name} Instagram`}>📷</a>
-                  <a href="#" aria-label={`${chef.name} Twitter`}>🐦</a>
+                  <a
+                    href={chef.instagram}
+                    aria-label={`${chef.name} on Instagram`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  </a>
+                  <a
+                    href={chef.twitter}
+                    aria-label={`${chef.name} on Twitter`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    𝕏
+                  </a>
                 </div>
               </div>
               <h3 className="chefs__card-name">{chef.name}</h3>

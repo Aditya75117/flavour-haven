@@ -9,12 +9,13 @@ import Testimonials from "@/components/sections/Testimonials";
 import Gallery from "@/components/sections/Gallery";
 import Reservation from "@/components/sections/Reservation";
 import Footer from "@/components/sections/Footer";
+import ScrollAnimations from "@/components/ScrollAnimations";
 
 export default function Home() {
   return (
     <>
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero />
         <About />
         <Specials />
@@ -25,6 +26,7 @@ export default function Home() {
         <Reservation />
       </main>
       <Footer />
+      <ScrollAnimations />
     </>
   );
 }

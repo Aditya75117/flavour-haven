@@ -1,7 +1,7 @@
 export default function Hero() {
   return (
     <section className="hero" id="hero">
-      <div className="hero__content">
+      <div className="hero__content hero__content--enter">
         <span className="content-tagline hero__tagline">Welcome to Flavour Haven</span>
         <h1 className="hero__title">
           Where Every Bite <br />
@@ -21,7 +21,7 @@ export default function Hero() {
           </a>
         </div>
       </div>
-      <div className="hero__scroll-indicator">
+      <div className="hero__scroll-indicator" aria-hidden="true">
         <span>Scroll</span>
         <div className="hero__scroll-indicator-line" />
       </div>

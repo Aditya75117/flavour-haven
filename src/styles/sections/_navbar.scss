@@ -63,6 +63,11 @@
       color: $clr-amber;
       &::after { width: 100%; }
     }
+
+    &--active {
+      color: $clr-amber;
+      &::after { width: 100%; }
+    }
   }
 
   &__cta {
@@ -129,6 +134,8 @@
     transition: color $transition-fast;
 
     &:hover { color: $clr-amber; }
+
+    &--active { color: $clr-amber; }
   }
 
   &__mobile-cta {
